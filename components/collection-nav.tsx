@@ -4,18 +4,18 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const ITEMS = [
-  { href: '/', label: 'ASCII' },
+  { href: '/', label: 'Studio' },
+  { href: '/ascii', label: 'ASCII' },
   { href: '/text', label: 'Text' },
 ] as const
 
 const CollectionNav = ({ compact = false }: { compact?: boolean }) => {
   const pathname = usePathname()
-  const current = pathname === '/text' ? '/text' : '/'
 
   return (
     <nav className="flex items-center gap-1" aria-label="Collections">
       {ITEMS.map((item) => {
-        const active = current === item.href
+        const active = pathname === item.href
         return (
           <Link
             key={item.href}

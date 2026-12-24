@@ -1,17 +1,11 @@
 import type { Metadata } from 'next'
-import Navbar from '../_components/navbar'
-import TextsSection from './_components/text-section'
+import GradientPage from '@/components/gradient/gradient-page'
 
 export const metadata: Metadata = {
   title: 'Gradient text — Type Lab',
-  description: 'Set a three-color text gradient and copy it as Tailwind classes.',
+  description: 'Slide colors along a bar, see them in your own words, and copy the result as Tailwind classes or CSS.',
 }
 
 export default function TextPage() {
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <TextsSection />
-    </div>
-  )
+  return <GradientPage />
 }

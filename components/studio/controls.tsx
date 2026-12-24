@@ -2,22 +2,27 @@
 
 import type { ReactNode } from 'react'
 import { MOTIONS } from '@/lib/type/design'
-import { FONT_IDS, FONTS } from '@/lib/type/fonts'
+import { FONT_IDS, FONTS, type FontId } from '@/lib/type/fonts'
 import { MATERIAL_IDS, MATERIALS, type Colors, type MaterialId } from '@/lib/type/materials'
 import { useDesignStore } from '@/Store/designStore'
 import { live } from './live'
 
-const focusRing = 'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--ink)]'
+export const focusRing = 'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--ink)]'
 
 export function Fonts() {
   const font = useDesignStore(state => state.design.font)
   const change = useDesignStore(state => state.change)
+  return <FontList value={font} onChange={id => change({ font: id })} />
+}
+
+export function FontList({ value, onChange, children }: { value: FontId | null; onChange: (font: FontId) => void; children?: ReactNode }) {
   return (
     <fieldset className="grid grid-cols-2 gap-x-5">
       <legend className="sr-only">Typeface</legend>
+      {children}
       {FONT_IDS.map(id => (
         <label key={id} className={`ink-choice flex h-11 cursor-pointer items-center rounded-sm text-[21px] leading-none whitespace-nowrap ${focusRing}`} style={{ fontFamily: FONTS[id].family, fontWeight: FONTS[id].weight }}>
-          <input type="radio" name="font" value={id} checked={font === id} onChange={() => change({ font: id })} className="sr-only" />
+          <input type="radio" name="font" value={id} checked={value === id} onChange={() => onChange(id)} className="sr-only" />
           {FONTS[id].name}
         </label>
       ))}
@@ -72,11 +77,13 @@ export function Materials() {
   )
 }
 
-function Slider({ label, value, onChange }: { label: string; value: number; onChange: (value: number) => void }) {
+type SliderProps = { label: string; value: number; onChange: (value: number) => void; min?: number; max?: number; unit?: string }
+
+export function Slider({ label, value, onChange, min = 0, max = 100, unit = '' }: SliderProps) {
   return (
     <label className="block text-[13px]">
-      <span className="flex justify-between"><span>{label}</span><output className="tabular-nums opacity-75">{Math.round(value)}</output></span>
-      <input type="range" min={0} max={100} value={value} onChange={event => onChange(Number(event.target.value))} className="ink-range w-full" style={{ '--fill': `${value}%` } as React.CSSProperties} />
+      <span className="flex justify-between"><span>{label}</span><output className="tabular-nums opacity-75">{Math.round(value)}{unit}</output></span>
+      <input type="range" min={min} max={max} value={value} onChange={event => onChange(Number(event.target.value))} className="ink-range w-full" style={{ '--fill': `${((value - min) / (max - min)) * 100}%` } as React.CSSProperties} />
     </label>
   )
 }

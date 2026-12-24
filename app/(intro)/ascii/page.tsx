@@ -1,17 +1,11 @@
 import type { Metadata } from 'next'
-import Navbar from '../_components/navbar'
-import AsciiSection from './_components/ascii-section'
+import BannerPage from '@/components/ascii/banner-page'
 
 export const metadata: Metadata = {
   title: 'ASCII banners — Type Lab',
-  description: 'Turn a few words into block lettering for READMEs, source files and launch notes.',
+  description: 'Set your words in nine typefaces and ten kinds of character, then paste them into a README, a source file or a terminal.',
 }
 
 export default function AsciiPage() {
-  return (
-    <div className="min-h-screen">
-      <Navbar />
-      <AsciiSection />
-    </div>
-  )
+  return <BannerPage />
 }

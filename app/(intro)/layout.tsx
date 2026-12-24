@@ -1,10 +1,5 @@
-import Footer from './_components/footer'
+import type { ReactNode } from 'react'
 
-type Props = {
-  children: React.ReactNode
+export default function IntroLayout({ children }: { children: ReactNode }) {
+  return children
 }
-
-const IntroLayout = ({ children }: Props) => {
-  return <main>{children}<Footer /></main>
-}
-export default IntroLayout

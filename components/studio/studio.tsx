@@ -1,12 +1,12 @@
 'use client'
 
 import { Check, Dices, Eye, EyeOff, Link2, Redo2, Undo2 } from 'lucide-react'
-import Link from 'next/link'
 import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from 'react'
 import { fromHash, isLight, shuffle, toHash } from '@/lib/type/design'
 import { MATERIALS } from '@/lib/type/materials'
 import { useDesignStore } from '@/Store/designStore'
 import { Fonts, Materials, Tune } from './controls'
+import Header from './header'
 import Lamp from './lamp'
 import Stage from './stage'
 import Take from './take'
@@ -57,15 +57,7 @@ export default function Studio() {
       <Stage consoleRef={deck} onTouched={() => setTouched(true)} />
       {lit && !bare && <Lamp />}
 
-      <header inert={bare} className={`pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between p-4 transition-opacity duration-300 md:px-6 md:py-5 [&>*]:pointer-events-auto ${bare ? 'opacity-0' : ''}`}>
-        <nav aria-label="Pages" className="flex h-10 items-center gap-5 text-[15px] font-medium">
-          <span className="font-cal text-[22px] tracking-tight">Type Lab</span>
-          <span className="hidden items-center gap-5 md:flex">
-            <Link href="/ascii" className="ink-link">ASCII banners</Link>
-            <Link href="/text" className="ink-link">Gradient text</Link>
-            <a href="https://github.com/faisal004/text-faisal" target="_blank" rel="noreferrer" className="ink-link">Source</a>
-          </span>
-        </nav>
+      <Header current="/" hidden={bare} className="absolute inset-x-0 top-0">
         <div className="flex items-center gap-0.5" role="toolbar" aria-label="Actions">
           <Tool label="Undo" onClick={undo} disabled={!canUndo}><Undo2 /></Tool>
           <Tool label="Redo" onClick={redo} disabled={!canRedo} className="max-sm:hidden"><Redo2 /></Tool>
@@ -76,7 +68,7 @@ export default function Studio() {
           <Tool label="Copy a link to this" onClick={share}>{link === 'copied' ? <Check /> : <Link2 />}</Tool>
           <button type="button" popoverTarget="take" className="ink-solid ml-2 h-10 rounded-full px-5 text-[15px] font-semibold">Export</button>
         </div>
-      </header>
+      </Header>
       <Take />
 
       <p role="status" className={`ink-note absolute top-20 right-4 z-20 md:right-6 ${link === 'idle' ? 'opacity-0' : ''}`}>

@@ -22,7 +22,10 @@ Type anything and see it made of something. Push the letters around, move the la
 - **Share links** hold the whole design, with no account or server
 - Emoji and any script your device has a font for; undo and redo; reduced-motion support
 
-Also here: [ASCII banners](https://text.uicraft.in/ascii) for READMEs and [gradient text](https://text.uicraft.in/text) as Tailwind classes.
+Two more tools share the same look:
+
+- **[ASCII banners](https://text.uicraft.in/ascii)**: nine typefaces and ten kinds of character, from blocks and braille to your own words, copied plain, for a README or as a code comment
+- **[Gradient text](https://text.uicraft.in/text)**: slide colors along a bar, add or pull off up to six, and copy Tailwind classes or CSS
 
 ```bash
 npm install
@@ -35,4 +38,5 @@ npm run dev
 | `lib/type/field.worker.ts` | Letters to depth |
 | `lib/type/engine.ts` | Drawing, morphing and jelly |
 | `lib/type/layout.ts` | Line breaking and the caret |
-| `components/studio` | The interface |
+| `lib/ascii`, `lib/gradient` | Banner drawing, and gradient code output |
+| `components` | The interface |
